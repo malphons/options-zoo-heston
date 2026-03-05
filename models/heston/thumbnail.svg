@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2128"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="priceGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f0883e" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#f0883e" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="volGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="250" fill="url(#bgGrad)" rx="12"/>
+
+  <!-- Grid lines -->
+  <g stroke="#30363d" stroke-width="0.5" opacity="0.5">
+    <line x1="40" y1="30" x2="40" y2="210"/>
+    <line x1="40" y1="210" x2="380" y2="210"/>
+    <line x1="40" y1="120" x2="380" y2="120" stroke-dasharray="4,4"/>
+    <line x1="40" y1="70" x2="380" y2="70" stroke-dasharray="2,4" opacity="0.3"/>
+    <line x1="40" y1="170" x2="380" y2="170" stroke-dasharray="2,4" opacity="0.3"/>
+  </g>
+
+  <!-- Price path 1 - upward trending with volatility -->
+  <polyline fill="none" stroke="#f0883e" stroke-width="2" opacity="0.85"
+    points="40,140 60,138 80,132 100,128 120,135 140,125 160,118 180,110 200,105 220,115 240,100 260,95 280,88 300,92 320,80 340,75 360,68 380,60"/>
+
+  <!-- Price path 2 - downward with vol clustering -->
+  <polyline fill="none" stroke="#f0883e" stroke-width="1.5" opacity="0.5"
+    points="40,140 60,145 80,150 100,142 120,155 140,162 160,158 180,170 200,175 220,168 240,180 260,188 280,185 300,192 320,195 340,190 360,198 380,200"/>
+
+  <!-- Price path 3 -->
+  <polyline fill="none" stroke="#f0883e" stroke-width="1.5" opacity="0.35"
+    points="40,140 60,136 80,140 100,145 120,138 140,142 160,135 180,130 200,138 220,132 240,128 260,135 280,130 300,125 320,130 340,122 360,118 380,115"/>
+
+  <!-- Variance path 1 - mean reverting -->
+  <polyline fill="none" stroke="#58a6ff" stroke-width="1.8" opacity="0.8"
+    points="40,170 60,168 80,175 100,180 120,172 140,165 160,170 180,178 200,185 220,175 240,168 260,172 280,170 300,175 320,168 340,172 360,170 380,168"/>
+
+  <!-- Variance path 2 -->
+  <polyline fill="none" stroke="#58a6ff" stroke-width="1.2" opacity="0.45"
+    points="40,170 60,178 80,185 100,190 120,182 140,175 160,180 180,172 200,165 220,170 240,178 260,182 280,175 300,170 320,175 340,178 360,172 380,170"/>
+
+  <!-- Long-run variance level -->
+  <line x1="40" y1="170" x2="380" y2="170" stroke="#58a6ff" stroke-width="1" stroke-dasharray="6,3" opacity="0.4"/>
+
+  <!-- Correlation arrow -->
+  <g transform="translate(200,45)" opacity="0.6">
+    <path d="M-15,0 Q0,-12 15,0" fill="none" stroke="#8b949e" stroke-width="1.2"/>
+    <polygon points="14,-3 18,1 13,2" fill="#8b949e"/>
+    <text x="-12" y="-8" fill="#8b949e" font-size="9" font-family="monospace">rho</text>
+  </g>
+
+  <!-- Labels -->
+  <text x="50" y="22" fill="#f0883e" font-size="11" font-family="system-ui, sans-serif" font-weight="600">S(t)</text>
+  <text x="90" y="22" fill="#58a6ff" font-size="11" font-family="system-ui, sans-serif" font-weight="600">v(t)</text>
+
+  <!-- Title -->
+  <text x="200" y="240" fill="#8b949e" font-size="10" font-family="system-ui, sans-serif" text-anchor="middle">Heston Stochastic Volatility</text>
+
+  <!-- Small kappa/theta/xi labels -->
+  <g fill="#484f58" font-size="8" font-family="monospace">
+    <text x="310" y="18">kappa=2.0</text>
+    <text x="310" y="28">xi=0.5</text>
+    <text x="310" y="38">rho=-0.7</text>
+  </g>
+</svg>

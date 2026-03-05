@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "id": "heston",
+      "name": "Heston Stochastic Volatility",
+      "short_description": "Model volatility as a mean-reverting stochastic process correlated with the asset. Explore how vol-of-vol, correlation, and mean reversion shape the smile.",
+      "task": "volatility",
+      "subcategory": "stochastic",
+      "tags": ["heston", "stochastic-vol", "mean-reversion"],
+      "year_introduced": 1993,
+      "key_paper": "Heston (1993)",
+      "complexity": "advanced",
+      "use_cases": ["Smile dynamics", "Exotic pricing", "Variance swaps"],
+      "related_models": ["black-scholes", "implied-vol", "local-vol"]
+    }
+  ]
+}
